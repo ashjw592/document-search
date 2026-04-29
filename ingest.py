@@ -104,8 +104,8 @@ if __name__ == "__main__":
     docs_dir = sys.argv[1] if len(sys.argv) > 1 else DOCS_DIR
     # Get all file paths in the docs directory
     file_paths = [
-        os.path.join(DOCS_DIR, filename)
-        for filename in os.listdir(DOCS_DIR)
+        os.path.join(docs_dir, filename)
+        for filename in os.listdir(docs_dir)
         if filename.endswith((".pdf", ".txt"))
     ]
     print(f"Found {len(file_paths)} files to ingest.")
