@@ -77,7 +77,7 @@ def ingest_files(paths: list[str]) -> list[dict]:
     return all_chunks
 
 
-def create_collection(chunks: list[dict], collection_name: str):
+def create_collection(chunks: list[dict], collection_name: str, batch_size: int = 1000):
     client = chromadb.PersistentClient(path=DB_PATH)
     try:
         client.delete_collection(collection_name)
@@ -86,16 +86,16 @@ def create_collection(chunks: list[dict], collection_name: str):
     collection = client.create_collection(name=collection_name)
     print(f"Creating collection and adding {len(chunks)} chunks...")
     total_chunks = 0
-    for chunk in chunks:
+    for i in range(0, len(chunks), batch_size):
+        batch = chunks[i : i + batch_size]
         collection.add(
-            ids=[chunk["chunk_id"]],
-            documents=[chunk["text"]],
-            metadatas=[chunk["metadata"]],
+            ids=[chunk["chunk_id"] for chunk in batch],
+            documents=[chunk["text"] for chunk in batch],
+            metadatas=[chunk["metadata"] for chunk in batch],
         )
-        # loading bar
-        if total_chunks % 100 == 0:
+        total_chunks += len(batch)
+        if total_chunks % 100 == 0 or total_chunks == len(chunks):
             print(f"Added {total_chunks} chunks...")
-        total_chunks += 1
     print(f"Added {total_chunks} chunks to collection '{collection_name}'.")
 
 
