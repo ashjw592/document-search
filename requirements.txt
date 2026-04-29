@@ -1,2 +1,4 @@
 chromadb
 pymupdf
+uvicorn[standard]
+fastapi
