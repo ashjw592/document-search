@@ -1,4 +1,5 @@
 import os
+import sys
 
 import chromadb
 import fitz
@@ -100,6 +101,7 @@ def create_collection(chunks: list[dict], collection_name: str, batch_size: int 
 
 
 if __name__ == "__main__":
+    docs_dir = sys.argv[1] if len(sys.argv) > 1 else DOCS_DIR
     # Get all file paths in the docs directory
     file_paths = [
         os.path.join(DOCS_DIR, filename)
