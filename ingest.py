@@ -50,7 +50,7 @@ def chunk_text(
     while start < len(text):
         end = min(start + chunk_size, len(text))
         chunk = {
-            "chunk_id": f"chunk_{start}_{end}",
+            "chunk_id": f"{path}::chunk_{start}_{end}",
             "text": text[start:end],
             "metadata": {
                 "source": f"{path}",
